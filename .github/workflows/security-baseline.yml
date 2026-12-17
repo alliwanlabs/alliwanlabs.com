@@ -1,0 +1,30 @@
+name: Security baseline
+
+# Calls the shared Al Liwan Labs security baseline in alliwanlabs/.github (suite plan item 1.1):
+# gitleaks, osv-scanner, Semgrep Community, a Trivy filesystem scan, ShellCheck and the
+# vendored-file check on every pull request; gitleaks also on each push to main, and everything each
+# Monday, which catches advisories published after a merge. No image scan: there is no Dockerfile.
+# There is no shell script or lockfile yet (the Gemfile has no Gemfile.lock), so ShellCheck and
+# osv-scanner have nothing to check. Inputs and suppression files are described in that workflow.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 5 * * 1'  # weekly, catches advisories published after a merge
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: security-baseline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    uses: alliwanlabs/.github/.github/workflows/security-baseline.yml@main
+    with:
+      image: false  # no Dockerfile in the repository
