@@ -1,5 +1,4 @@
 ---
-layout: page
 title: "AI improves proofreading laidout PDFs against source"
 recipe: 001
 x: proofreading

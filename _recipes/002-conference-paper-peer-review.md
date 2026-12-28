@@ -1,5 +1,4 @@
 ---
-layout: page
 title: "AI improves peer-review of conference papers"
 recipe: 002
 x: peer review

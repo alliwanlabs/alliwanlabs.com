@@ -1,5 +1,4 @@
 ---
-layout: page
 title: "AI improves codebase exploration before changes"
 recipe: 005
 x: codebase exploration

@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: labs-page
 title: "All Recipes"
 permalink: /recipes/
 ---

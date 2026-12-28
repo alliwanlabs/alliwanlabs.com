@@ -1,5 +1,4 @@
 ---
-layout: page
 title: "AI improves expense report compilation"
 recipe: 003
 x: expense report compilation

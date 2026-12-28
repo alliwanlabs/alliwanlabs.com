@@ -1,5 +1,4 @@
 ---
-layout: page
 title: "AI improves meeting → person-page → tasks pipeline"
 recipe: 004
 x: meeting capture and knowledge structuring

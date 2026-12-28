@@ -27,7 +27,7 @@ defaults:
       path: ""
       type: "recipes"
     values:
-      layout: "page"
+      layout: "labs-recipe"
 
 # Exclude from publish
 exclude:

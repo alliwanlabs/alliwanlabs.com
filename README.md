@@ -59,11 +59,13 @@ edits.
 | `assets/` | Logo and image files, including the social card. |
 | `CNAME` | Custom domain for GitHub Pages. |
 | `Gemfile` | Ruby dependencies for the local preview. |
-| `recipes.md`, `_recipes/` | The `recipes` Jekyll collection, rendered under `/recipes/`. |
+| `recipes.md`, `_recipes/` | The `recipes` Jekyll collection, rendered under `/recipes/`. Nothing on the landing page links to it. |
+| `_layouts/labs-recipe.html` | Layout for a recipe page. It wraps `labs-page`, so a recipe carries the same top bar and footer, and adds the recipe's number, pattern, work, substrate and tools above the body. `_config.yml` sets it as the default for the collection, so a recipe file names no layout. |
 | `robots.txt`, `llms.txt` | Crawler and language-model guidance files. |
 | `assets/brief/` | Images for the Al Liwan AI Brief newsletter, hosted here so that issues can link to them. |
 | `assets/brand/` | The four brand marks, at an unlinked path. |
 | `test/privacy_policy_test.rb` | Checks that every third-party host a page loads resources from is named in the privacy policy. Run `ruby test/privacy_policy_test.rb` before you add a font, script or embed. |
+| `test/recipe_format_test.rb` | Checks that every recipe keeps the fixed form, and that the landing page does not link the library. Run `ruby test/recipe_format_test.rb` before you add or edit a recipe. |
 
 ## Edit or add a page
 
@@ -84,6 +86,20 @@ permalink: /page-url/
 
 Write the page body in Markdown below the front matter. Link to it from the top
 bar and footer in `_layouts/labs-page.html` if it should appear in navigation.
+
+## Add or edit a recipe
+
+A recipe is a Markdown file in `_recipes/` named `NNN-slug.md`. Its front matter
+needs `title`, `recipe` (the number, matching the file name), `x` (the kind of
+work), `tools`, `substrate`, `pattern` and `permalink` (`/recipes/NNN-slug/`). It
+names no `layout`. The body has six `##` sections in this order: Before, The
+recipe, After, When this works, When this doesn't, Pattern. After reports a
+measured result, so it contains a number. When this doesn't names a real failure
+case.
+
+`ruby test/recipe_format_test.rb` fails when a recipe breaks that form. It also
+fails if `index.html` links to the recipes: the library is unlinked on purpose,
+and relinking it is David's decision.
 
 The landing page is `index.html` rather than Markdown, because it carries its own
 layout and the animated background. Edit that file directly to change the landing
