@@ -100,6 +100,17 @@ class RecipeFormatTest < Minitest::Test
     assert_empty links, "the landing page links the recipe library; that is David's decision to make"
   end
 
+  # Recipe pages and the recipe index had the jekyll-seo-tag output (canonical link,
+  # og:url, JSON-LD) under the theme's page layout; they keep it under labs-page.
+  def test_recipe_pages_keep_the_seo_tags
+    base = File.read(File.join(ROOT, "_layouts", "labs-page.html"))
+    assert_match(/\{%-?\s*seo\s+title=false\s*-?%\}/, base, "labs-page.html must emit the seo tag when asked")
+    recipe_layout = File.read(File.join(ROOT, "_layouts", "labs-recipe.html"))
+    assert_match(/\A---\n(?:.*\n)*?seo: true\n(?:.*\n)*?---/, recipe_layout, "labs-recipe.html must set seo: true")
+    index = File.read(File.join(ROOT, "recipes.md"))
+    assert_match(/\A---\n(?:.*\n)*?seo: true\n(?:.*\n)*?---/, index, "recipes.md must set seo: true")
+  end
+
   private
 
   def present?(value)

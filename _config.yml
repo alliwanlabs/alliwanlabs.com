@@ -28,6 +28,7 @@ defaults:
       type: "recipes"
     values:
       layout: "labs-recipe"
+      image: "/assets/images/social-card.png"
 
 # Exclude from publish
 exclude:
