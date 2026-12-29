@@ -27,7 +27,8 @@ defaults:
       path: ""
       type: "recipes"
     values:
-      layout: "page"
+      layout: "labs-recipe"
+      image: "/assets/images/social-card.png"
 
 # Exclude from publish
 exclude:

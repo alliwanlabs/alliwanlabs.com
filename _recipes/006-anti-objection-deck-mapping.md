@@ -1,5 +1,4 @@
 ---
-layout: page
 title: "AI improves anti-objection mapping for high-stakes decks and proposals"
 recipe: 006
 x: anti-objection mapping

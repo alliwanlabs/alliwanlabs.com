@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: labs-page
+seo: true
+image: /assets/images/social-card.png
 title: "All Recipes"
 permalink: /recipes/
 ---
